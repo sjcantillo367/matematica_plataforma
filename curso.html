@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plataforma de Matemáticas Básicas (Estilo Moodle)</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body onload="initDashboard()">
+    <header class="top-bar">
+        <h1>🎓 Matemáticas Básicas</h1>
+        <div class="user-info">
+            <span id="user-label">Usuario: </span>
+            <button class="logout-btn" onclick="logout()">Cerrar sesión</button>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <nav class="sidebar">
+            <h2>Navegación del Curso</h2>
+            <ul id="course-nav">
+                <li><a href="#unidad1">Unidad 1: Lógica y Conjuntos</a></li>
+                <li><a href="#unidad2">Unidad 2: Sistemas Numéricos</a></li>
+                <li><a href="#unidad3">Unidad 3: Ecuaciones Algebraicas</a></li>
+                <li><a href="#unidad4">Unidad 4: Geometría</a></li>
+                <li><a href="#unidad5">Unidad 5: Funciones</a></li>
+            </ul>
+        </nav>
+
+        <main class="content-area">
+
+            <section id="unidad1" class="unit-section">
+    <h2>1. Lógica, Razonamientos, Argumentos y Conjuntos</h2>
+
+    <!-- TEMA 1.1 LOGICA -->
+    <div class="topic-box" onclick="toggleContent('t1-1')">
+        <h3>1.1 ¿Qué es la Lógica? y Lógica Proposicional</h3>
+    </div>
+
+    <div class="content-detail" id="t1-1">
+
+        <h4>¿Qué es la Lógica?</h4>
+        <p>
+            La <strong>Lógica</strong> es la disciplina que estudia los <strong>principios y métodos del razonamiento válido</strong>.
+            Su propósito es distinguir entre razonamientos correctos e incorrectos, independientemente del contenido.
+        </p>
+
+        <ul>
+            <li><strong>Formal:</strong> se enfoca en la estructura del razonamiento.</li>
+            <li><strong>Normativa:</strong> indica cómo se debe razonar correctamente.</li>
+            <li><strong>Sistemática:</strong> emplea reglas precisas para validar argumentos.</li>
+            <li><strong>Herramienta clave</strong> para matemáticas, computación e inteligencia artificial.</li>
+        </ul>
+
+        <hr>
+
+        <h4>¿Qué es la Lógica Proposicional?</h4>
+        <p>
+            La <strong>Lógica Proposicional</strong> estudia enunciados o proposiciones que pueden ser 
+            <strong>verdaderas (V)</strong> o <strong>falsas (F)</strong>, y cómo se combinan mediante conectivos lógicos.
+        </p>
+
+        <h4>Proposiciones</h4>
+        <p>Una proposición es una oración que puede clasificarse como verdadera o falsa.</p>
+
+        <p><strong>Ejemplos de proposiciones:</strong></p>
+        <ul>
+            <li>“Hoy es lunes”.</li>
+            <li>“2 + 2 = 4”.</li>
+            <li>“La Tierra es plana” (falsa).</li>
+        </ul>
+
+        <p><strong>No son proposiciones:</strong></p>
+        <ul>
+            <li>“¿Qué hora es?”</li>
+            <li>“Cierra la puerta”.</li>
+            <li>Expresiones sin valor de verdad.</li>
+        </ul>
+
+        <hr>
+
+        <h4>Conectivos Lógicos</h4>
+        <table class="logic-table">
+            <thead>
+                <tr>
+                    <th>Conectivo</th>
+                    <th>Símbolo</th>
+                    <th>Lectura</th>
+                    <th>Ejemplo</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Negación</td>
+                    <td>¬p</td>
+                    <td>“No p”</td>
+                    <td>¬p → “No llueve”</td>
+                </tr>
+                <tr>
+                    <td>Conjunción</td>
+                    <td>p ∧ q</td>
+                    <td>“p y q”</td>
+                    <td>“Llueve y hace frío”</td>
+                </tr>
+                <tr>
+                    <td>Disyunción</td>
+                    <td>p ∨ q</td>
+                    <td>“p o q”</td>
+                    <td>“Llueve o hace sol”</td>
+                </tr>
+                <tr>
+                    <td>Condicional</td>
+                    <td>p → q</td>
+                    <td>“Si p entonces q”</td>
+                    <td>“Si estudio, apruebo”</td>
+                </tr>
+                <tr>
+                    <td>Bicondicional</td>
+                    <td>p ↔ q</td>
+                    <td>“p si y solo si q”</td>
+                    <td>“Una figura es cuadrado si y solo si tiene 4 lados iguales y 4 ángulos rectos”</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <hr>
+
+        <h4>Tablas de Verdad</h4>
+        <p>Las tablas de verdad muestran el valor lógico de proposiciones compuestas.</p>
+
+        <h5>Tabla del condicional p → q</h5>
+        <table class="logic-table">
+            <thead>
+                <tr>
+                    <th>p</th>
+                    <th>q</th>
+                    <th>p → q</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>V</td><td>V</td><td>V</td></tr>
+                <tr><td>V</td><td>F</td><td><strong>F</strong></td></tr>
+                <tr><td>F</td><td>V</td><td>V</td></tr>
+                <tr><td>F</td><td>F</td><td>V</td></tr>
+            </tbody>
+        </table>
+
+        <p>
+            El condicional solo es falso cuando <strong>p es verdadera</strong> y <strong>q es falsa</strong>.
+        </p>
+
+        <hr>
+
+        <h4>Argumentos en Lógica Proposicional</h4>
+        <p>
+            Un argumento es válido si, cuando todas las premisas son verdaderas, la conclusión también lo es.
+        </p>
+
+        <h5>Ejemplo: Modus Ponens</h5>
+        <ul>
+            <li>Premisa 1: p → q</li>
+            <li>Premisa 2: p</li>
+            <li>Conclusión: q</li>
+        </ul>
+
+        <p>
+            Ejemplo cotidiano:  
+            “Si estudio, apruebo”.  
+            “Estudio”.  
+            Por tanto: “Apruebo”.
+        </p>
+
+        <hr>
+
+        <h4>Importancia de la Lógica Proposicional</h4>
+        <ul>
+            <li>Base de las matemáticas y demostraciones formales.</li>
+            <li>Clave en programación y algoritmos.</li>
+            <li>Fundamento de circuitos digitales (AND, OR, NOT).</li>
+            <li>Importante en inteligencia artificial y razonadores lógicos.</li>
+        </ul>
+
+        <a href="#" class="resource-link">Video: Introducción a la Lógica Proposicional</a>
+    </div>
+
+    <!-- TEMA 1.2 CONJUNTOS -->
+    <div class="topic-box" onclick="toggleContent('t1-2')">
+        <h3>1.2 Los Conjuntos: propiedades y operaciones</h3>
+    </div>
+
+    <div class="content-detail" id="t1-2">
+        <p>
+            Un <strong>conjunto</strong> es una colección bien definida de objetos.
+            Sus operaciones principales son:
+        </p>
+
+        <ul>
+            <li><strong>Unión (A ∪ B):</strong> elementos que están en A, en B o en ambos.</li>
+            <li><strong>Intersección (A ∩ B):</strong> elementos comunes.</li>
+            <li><strong>Diferencia (A – B):</strong> elementos que están en A y no en B.</li>
+        </ul>
+
+        <a href="#" class="activity-link">Actividad: Cuestionario sobre Conjuntos</a>
+    </div>
+</section>
+
+            <hr>
+
+            <section id="unidad2" class="unit-section">
+    <h2>2. Sistemas Numéricos</h2>
+
+    <div class="topic-box" onclick="toggleContent('t2-1')">
+        <h3>2.1 Clasificación de los sistemas numéricos</h3>
+    </div>
+
+    <div class="content-detail" id="t2-1">
+        <p>
+            Un <strong>sistema numérico</strong> es un conjunto de números con ciertas propiedades y reglas de operación.
+            En matemáticas, los sistemas numéricos más utilizados se organizan de forma jerárquica:
+        </p>
+
+        <ul>
+            <li><strong>Números naturales (N):</strong> 1, 2, 3, 4, … Se usan para contar.</li>
+            <li><strong>Números enteros (Z):</strong> …, -3, -2, -1, 0, 1, 2, 3, …</li>
+            <li><strong>Números racionales (Q):</strong> pueden escribirse como fracción a/b, con a y b enteros y b ≠ 0.</li>
+            <li><strong>Números irracionales:</strong> no pueden escribirse como fracción exacta, por ejemplo √2, π.</li>
+            <li><strong>Números reales (R):</strong> incluyen racionales + irracionales (todos los puntos de la recta real).</li>
+            <li><strong>Números complejos (C):</strong> de la forma a + bi, donde i² = -1.</li>
+        </ul>
+
+        <p>
+            Se cumple que:
+            <br>
+            <em>N ⊂ Z ⊂ Q ⊂ R ⊂ C</em>
+        </p>
+
+        <h4>Ejemplos</h4>
+        <ul>
+            <li>5 ∈ N, Z, Q, R, C</li>
+            <li>-7 ∈ Z, Q, R, C</li>
+            <li>1/3 ∈ Q, R, C</li>
+            <li>√2 ∈ R, C (irracional)</li>
+            <li>3 + 4i ∈ C</li>
+        </ul>
+
+        <a href="#" class="resource-link">Recurso: Mapa conceptual interactivo de sistemas numéricos</a>
+    </div>
+</section>
+            
+            <hr>
+
+            <section id="unidad3" class="unit-section">
+    <h2>3. Ecuaciones Algebraicas</h2>
+
+    <div class="topic-box" onclick="toggleContent('t3-1')">
+        <h3>3.1 Solución de ecuaciones lineales y de segundo grado</h3>
+    </div>
+
+    <div class="content-detail" id="t3-1">
+        <h4>Ecuaciones lineales</h4>
+        <p>
+            Una <strong>ecuación lineal</strong> es una ecuación de primer grado, generalmente de la forma:
+        </p>
+        <p style="margin-left: 15px;"><em>ax + b = 0</em>, donde a y b son números reales y a ≠ 0.</p>
+
+        <p><strong>Solución:</strong></p>
+        <p style="margin-left: 15px;"><em>x = -b / a</em></p>
+
+        <h5>Ejemplo</h5>
+        <p>
+            Resolver: 2x - 6 = 0  
+            ⇒ 2x = 6  
+            ⇒ x = 6 / 2 = 3
+        </p>
+
+        <hr>
+
+        <h4>Ecuaciones de segundo grado</h4>
+        <p>
+            Una <strong>ecuación cuadrática</strong> tiene la forma:
+        </p>
+        <p style="margin-left: 15px;"><em>ax² + bx + c = 0</em>, con a ≠ 0.</p>
+
+        <p>
+            La solución general se obtiene con la <strong>fórmula cuadrática</strong>:
+        </p>
+        <p style="margin-left: 15px;">
+            <em>x = (-b ± √(b² - 4ac)) / (2a)</em>
+        </p>
+
+        <h5>Ejemplo</h5>
+        <p>
+            Resolver: x² - 5x + 6 = 0
+        </p>
+        <ul>
+            <li>a = 1, b = -5, c = 6</li>
+            <li>Discriminante: Δ = b² - 4ac = (-5)² - 4·1·6 = 25 - 24 = 1</li>
+            <li>x = (5 ± √1) / 2 = (5 ± 1) / 2 ⇒ x₁ = 3, x₂ = 2</li>
+        </ul>
+
+        <p>
+            Por tanto, las soluciones son x = 2 y x = 3.
+        </p>
+
+        <a href="#" class="activity-link">Ejercicio: Resolver ecuaciones lineales y cuadráticas</a>
+    </div>
+</section>
+
+            <hr>
+
+            <section id="unidad4" class="unit-section">
+    <h2>4. Geometría plana, espacial y analítica</h2>
+
+    <div class="topic-box" onclick="toggleContent('t4-1')">
+        <h3>4.1 El problema de la medida y Geometría Analítica</h3>
+    </div>
+
+    <div class="content-detail" id="t4-1">
+        <h4>El problema de la medida</h4>
+        <p>
+            En geometría, medir significa asignar un número a una longitud, un área o un volumen
+            comparándolo con una unidad previamente definida.
+        </p>
+
+        <ul>
+            <li><strong>Longitud:</strong> medida de segmentos (cm, m, km).</li>
+            <li><strong>Área:</strong> medida de superficies (cm², m²).</li>
+            <li><strong>Volumen:</strong> medida de cuerpos tridimensionales (cm³, m³).</li>
+        </ul>
+
+        <h5>Ejemplos</h5>
+        <ul>
+            <li>Perímetro de un cuadrado: P = 4 · lado.</li>
+            <li>Área de un rectángulo: A = base · altura.</li>
+            <li>Volumen de un cubo: V = lado³.</li>
+        </ul>
+
+        <hr>
+
+        <h4>Introducción a la Geometría Analítica</h4>
+        <p>
+            La <strong>geometría analítica</strong> estudia figuras y relaciones geométricas usando un sistema
+            de coordenadas, normalmente el plano cartesiano (ejes X y Y).
+        </p>
+
+        <h5>Recta en el plano cartesiano</h5>
+        <p>
+            La ecuación de una recta puede escribirse como:
+        </p>
+        <p style="margin-left: 15px;"><em>y = mx + b</em></p>
+        <ul>
+            <li><strong>m</strong>: pendiente (inclinación).</li>
+            <li><strong>b</strong>: intercepto en el eje Y (punto donde la recta corta al eje vertical).</li>
+        </ul>
+
+        <h5>Ejemplo de recta</h5>
+        <p>
+            Ecuación: y = 2x + 1  
+            Pendiente: m = 2 (la recta sube 2 unidades por cada 1 unidad en x).  
+            Intercepto: b = 1 (corta el eje Y en y = 1).
+        </p>
+
+        <a href="#" class="resource-link">Simulador: Graficar rectas y parábolas en el plano cartesiano</a>
+    </div>
+</section>
+
+            <hr>
+
+            <section id="unidad5" class="unit-section">
+    <h2>5. Funciones</h2>
+
+    <div class="topic-box" onclick="toggleContent('t5-1')">
+        <h3>5.1 Problemas de aplicación y tipos de funciones</h3>
+    </div>
+
+    <div class="content-detail" id="t5-1">
+        <h4>¿Qué es una función?</h4>
+        <p>
+            Una <strong>función</strong> es una relación que asocia a cada elemento de un conjunto llamado
+            <strong>dominio</strong> exactamente un elemento de otro conjunto llamado <strong>codominio</strong>.
+        </p>
+
+        <p>Se suele escribir como: <em>f : A → B</em>, donde A es el dominio y B el codominio.</p>
+
+        <h4>Tipos de funciones</h4>
+        <ul>
+            <li>
+                <strong>Inyectiva:</strong> diferentes elementos del dominio tienen diferentes imágenes.  
+                (No se repiten los valores en la imagen).
+            </li>
+            <li>
+                <strong>Sobreyectiva:</strong> cada elemento del codominio es imagen de al menos un elemento del dominio.
+            </li>
+            <li>
+                <strong>Biyectiva:</strong> es inyectiva y sobreyectiva al mismo tiempo; establece una relación uno a uno.
+            </li>
+        </ul>
+
+        <h4>Ejemplo de función de aplicación</h4>
+        <p>
+            Una tienda modela el costo total de un producto en función de la cantidad comprada:  
+            <em>f(x) = 5000x</em>, donde x es el número de unidades y f(x) el costo en pesos.
+        </p>
+        <ul>
+            <li>Si x = 1 → f(1) = 5000</li>
+            <li>Si x = 3 → f(3) = 15000</li>
+            <li>Si x = 10 → f(10) = 50000</li>
+        </ul>
+
+        <p>
+            Esta función permite resolver problemas de la vida real como costos, distancias, consumo, etc.
+        </p>
+
+        <a href="#" class="activity-link">Tarea: Identificar tipo de función a partir de su gráfica o expresión</a>
+    </div>
+</section>
+            
+        </main>
+    </div>
+
+<script src="auth.js"></script>
+    <script src="script.js"></script>
+    <script>
+        function initDashboard() {
+            // Verificar que haya sesión
+            requireAuth();
+
+            // Mostrar nombre del usuario
+            const user = getCurrentUser();
+            const label = document.getElementById("user-label");
+            if (user && label) {
+                label.textContent = "Usuario: " + (user.name || user.email);
+            }
+        }
+    </script>
+</body>
+</html>
